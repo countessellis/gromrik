@@ -7,6 +7,8 @@ use crate::chat::*;
 use crate::config::*;
 use crate::defaults::*;
 use crate::history::*;
+use crate::splash::*;
+use crate::version::*;
 
 ///////////// GUI
 
@@ -36,6 +38,8 @@ pub(crate) enum ViewState {
 
 impl GUI {
   pub(crate) fn new(config: &Config) -> GUI {
+    println!("{}",splash());
+    println!("{}",version());
     let mut config: Config = config.clone();
     let persona:  String = config.persona.label.clone();
     let location: String = config.persona.location.clone();

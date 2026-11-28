@@ -15,6 +15,8 @@ use crate::chat::*;
 use crate::config::*;
 use crate::defaults::*;
 use crate::history::*;
+use crate::splash::*;
+use crate::version::*;
 
 use crate::splash;
 
@@ -36,6 +38,8 @@ pub(crate) struct TUI {
 
 impl TUI {
   pub(crate) fn new(config: &Config) -> TUI {
+    println!("{}",splash());
+    println!("{}",version());
     Self::splash();
     let (send, recv) = unbounded::<StreamEvent>();
     let initial_greeting = (config.persona.name.clone(),config.persona.greeting.clone());

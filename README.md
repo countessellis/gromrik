@@ -51,7 +51,8 @@ Options:
   --tui                                Run in TUI mode
   --gui                                Run in GUI mode
   --web                                Run in web server mode
-  --help                               Display this help message
+  --help | -h                          Display this help message
+  --version | -V                       Display version
 
 ## Config File and Settings
 

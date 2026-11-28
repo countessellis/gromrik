@@ -13,6 +13,7 @@ pub(crate) enum Mode {
   GUI,
   WEB,
   Help,
+  Version,
 }
 
 impl Default for Mode {
@@ -34,12 +35,13 @@ impl FromStr for Mode {
   type Err = &'static str;
   fn from_str(s: &str) -> Result<Self, Self::Err> {
     match s {
-      "cli"  => Ok(Mode::CLI),
-      "tui"  => Ok(Mode::TUI),
-      "gui"  => Ok(Mode::GUI),
-      "web"  => Ok(Mode::WEB),
-      "help" => Ok(Mode::Help),
-      _      => Ok(Default::default()),
+      "cli"     => Ok(Mode::CLI),
+      "tui"     => Ok(Mode::TUI),
+      "gui"     => Ok(Mode::GUI),
+      "web"     => Ok(Mode::WEB),
+      "help"    => Ok(Mode::Help),
+      "version" => Ok(Mode::Version),
+      _         => Ok(Default::default()),
     }
   }
 }
@@ -47,11 +49,12 @@ impl FromStr for Mode {
 impl fmt::Display for Mode {
   fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
     let mode: &str = match self {
-      Mode::CLI  => "cli",
-      Mode::TUI  => "tui",
-      Mode::GUI  => "gui",
-      Mode::WEB  => "web",
-      Mode::Help => "help",
+      Mode::CLI     => "cli",
+      Mode::TUI     => "tui",
+      Mode::GUI     => "gui",
+      Mode::WEB     => "web",
+      Mode::Help    => "help",
+      Mode::Version => "version",
     };
     write!(f, "{}",mode)
   }
@@ -70,11 +73,12 @@ impl Mode {
           },
           None        => {},
         },
-        "--cli"  => return Mode::CLI,
-        "--tui"  => return Mode::TUI,
-        "--gui"  => return Mode::GUI,
-        "--web"  => return Mode::WEB,
-        "--help" => return Mode::Help,
+        "--cli"          => return Mode::CLI,
+        "--tui"          => return Mode::TUI,
+        "--gui"          => return Mode::GUI,
+        "--web"          => return Mode::WEB,
+        "--help"|"-h"    => return Mode::Help,
+        "--version"|"-V" => return Mode::Version,
         _ => {},
       }
     }

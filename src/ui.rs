@@ -13,6 +13,7 @@ use crate::config::*;
 use crate::defaults::*;
 use crate::help::*;
 use crate::mode::*;
+use crate::version::*;
 
 ///////////// UI
 
@@ -28,6 +29,7 @@ pub(crate) enum UI {
   #[cfg(feature = "web")]
   WEB(WEB),
   Help(Help),
+  Version,
   None,
 }
 
@@ -63,14 +65,15 @@ impl UI {
   pub(crate) fn new(config: &Config) -> UI {
     match config.mode {
       #[cfg(feature = "cli")]
-      Mode::CLI  => UI::CLI(CLI::new(config)),
+      Mode::CLI     => UI::CLI(CLI::new(config)),
       #[cfg(feature = "tui")]
-      Mode::TUI  => UI::TUI(TUI::new(config)),
+      Mode::TUI     => UI::TUI(TUI::new(config)),
       #[cfg(feature = "gui")]
-      Mode::GUI  => UI::GUI(GUI::new(config)),
+      Mode::GUI     => UI::GUI(GUI::new(config)),
       #[cfg(feature = "web")]
-      Mode::WEB  => UI::WEB(WEB::new(config)),
-      Mode::Help => UI::Help(Help::new(&config)),
+      Mode::WEB     => UI::WEB(WEB::new(config)),
+      Mode::Help    => UI::Help(Help::new(&config)),
+      Mode::Version => UI::Version,
       #[cfg(not(all(feature = "cli",feature = "tui",feature = "gui",feature = "web")))]
       _          => UI::None,
     }
@@ -87,6 +90,7 @@ impl UI {
       #[cfg(feature = "web")]
       UI::WEB(web)   => web.run(),
       UI::Help(help) => println!("{}",help),
+      UI::Version    => println!("{}",version()),
       UI::None       => {},
     }
   }

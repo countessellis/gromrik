@@ -35,7 +35,8 @@ impl fmt::Display for Help {
       format!("  --gui                                Run in GUI mode"),
       #[cfg(any(feature = "web"))]
       format!("  --web                                Run in web server mode"),
-      format!("  --help                               Display this help message"),
+      format!("  --help | -h                          Display this help message"),
+      format!("  --version | -V                       Display version"),
     ];
     let fields: Fields = Fields::new(&HashMap::from([
       ("RUNAS",self.config.ranas.clone()),

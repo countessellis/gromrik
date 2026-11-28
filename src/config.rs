@@ -288,11 +288,12 @@ impl Config {
           },
           None        => {},
         },
-        "--cli" => config.mode = Mode::CLI,
-        "--tui" => config.mode = Mode::TUI,
-        "--gui" => config.mode = Mode::GUI,
-        "--web" => config.mode = Mode::WEB,
-        "--help" => config.mode = Mode::Help,
+        "--cli"          => config.mode = Mode::CLI,
+        "--tui"          => config.mode = Mode::TUI,
+        "--gui"          => config.mode = Mode::GUI,
+        "--web"          => config.mode = Mode::WEB,
+        "--help"|"-h"    => config.mode = Mode::Help,
+        "--version"|"-V" => config.mode = Mode::Version,
         // Error on everything else:
         option => if option.starts_with("--") { log::error!("{}: unrecognized option -- '{}'",util::bin_name(),option);
         },

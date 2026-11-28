@@ -4,6 +4,8 @@ use crossbeam_channel::{unbounded,Receiver};
 
 use crate::chat::*;
 use crate::config::*;
+use crate::splash::*;
+use crate::version::*;
 
 ///////////// WEB
 
@@ -17,6 +19,8 @@ pub(crate) struct WEB {
 
 impl WEB {
   pub(crate) fn new(config: &Config) -> WEB {
+    println!("{}",splash());
+    println!("{}",version());
     let (send, recv) = unbounded::<StreamEvent>();
     let mut chat: Chat = Chat::new(&config,send);
     if !config.scene.is_empty() {
