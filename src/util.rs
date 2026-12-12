@@ -4,9 +4,9 @@ use std::{
   io::{Write,stdout,stdin},
 };
 
-use crate::defaults::*;
+use ellis_std::collections::Fields;
 
-use crate::collections::Fields;
+use crate::defaults::*;
 
 pub(crate) fn prompt(prompt: String, default: String) -> String {
   print!("{} ",prompt);

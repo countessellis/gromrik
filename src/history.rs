@@ -1,6 +1,6 @@
 #![cfg(any(feature = "tui",feature = "gui",feature = "web"))]
 
-use std::collections::HashMap;
+use ellis_std::collections::HashMap;
 
 ///////////// History
 

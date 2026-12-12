@@ -3,7 +3,8 @@ use std::fs;
 use std::fs::{read_to_string,write};
 use std::env::{args,Args};
 use std::str::FromStr;
-use std::collections::HashMap;
+
+use ellis_std::collections::HashMap;
 
 use crate::defaults::*;
 use crate::mode::*;

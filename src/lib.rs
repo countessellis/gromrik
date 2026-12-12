@@ -11,7 +11,6 @@ pub mod logger;
 
 pub(crate) mod chat;
 pub(crate) mod cli;
-pub(crate) mod collections;
 pub(crate) mod config;
 pub(crate) mod defaults;
 pub(crate) mod gui;

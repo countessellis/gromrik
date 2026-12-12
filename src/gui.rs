@@ -309,7 +309,6 @@ impl eframe::App for GUI {
           }
         });
         ui.scope_builder(ui_builder, |ui| {
-          let scroll_view_id = egui::Id::new("chat_scroll_viewport");
           let mut scroll_delta = 0.0;
           ui.input(|input| {
             if input.key_pressed(egui::Key::PageUp) {
@@ -319,7 +318,7 @@ impl eframe::App for GUI {
             }
           });
           egui::ScrollArea::vertical()
-            .id_salt(scroll_view_id)
+            .id_salt("chat_scroll_viewport")
             .max_height(self.config.persona.dimensions.chat_height)
             .auto_shrink([false, false])
             .show(ui, |ui| {

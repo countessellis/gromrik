@@ -1,21 +1,20 @@
 use serde::{Deserialize, Serialize};
-use std::io::Read;
-use std::collections::HashMap;
-use std::time::Duration;
-use std::io::BufReader;
-use std::io::BufRead;
-use crossbeam_channel::Sender;
-use crossbeam_channel::unbounded;
+use std::{
+  io::{BufRead,BufReader,Read},
+  time::Duration,
+};
+use crossbeam_channel::{unbounded,Sender};
+
 #[cfg(any(feature = "tui", feature = "gui", feature = "web"))]
-pub use std::fs::{self,File};
-#[cfg(any(feature = "tui", feature = "gui", feature = "web"))]
-pub use std::io::Write;
-#[cfg(any(feature = "tui", feature = "gui", feature = "web"))]
-pub use std::path::Path;
+pub use std::{
+  fs::{self,File},
+  io::Write,
+  path::Path,
+};
+
+use ellis_std::collections::{Fields,HashMap};
 
 use crate::util;
-
-use crate::collections::Fields;
 
 use crate::config::*;
 use crate::defaults::*;

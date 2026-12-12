@@ -1,9 +1,12 @@
 use serde::Deserialize;
-use std::fs;
-use std::io::{Cursor, Read};
+use std::{
+  fs,
+  io::{Cursor, Read},
+};
 use tar::Archive;
 use zstd::stream::read::Decoder;
-use std::collections::HashMap;
+
+use ellis_std::collections::HashMap;
 
 use crate::defaults::*;
 use crate::location::*;
