@@ -1,11 +1,6 @@
 #[cfg(not(any(feature = "cli",feature = "tui",feature = "gui",feature = "web")))]
 compile_error!("At least one user interface feature is required to be enabled: 'cli', 'tui', 'gui', or 'web'.");
 
-use mimalloc::MiMalloc;
-
-#[global_allocator]
-static GLOBAL: MiMalloc = MiMalloc;
-
 pub mod init;
 pub mod logger;
 
